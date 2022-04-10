@@ -20,11 +20,11 @@ npm login --registry=https://npm.pkg.github.com
 npm i @the-devoyage/mongo-filter-generator
 ```
 
-## Import Types and Resolvers
+## Import Types and Resolvers - For GraphQL APIs
 
 GraphQL:
 
-First, add the MFG `typeDefs` and `resolvers` to the schema. Doing so allows you to use `FieldFilter`, `FilterConfig`, and `Stats` (along with other provided types, see reference for more) within a custom schema. It also provides the `ObjectID` and `DateTime` scalars to all of your current typeDefs.
+Add the MFG `typeDefs` and `resolvers` to the schema. Doing so allows you to use Field Filters, Filter Configurations, and other provided types within a custom schema/SDL. See the reference section for a full list of the provided typings.
 
 ```ts
 import { GraphQL } from "@the-devoyage/mongo-filter-generator";
@@ -35,15 +35,11 @@ const schema = buildFederatedSchema([
 ]);
 ```
 
-ExpressJS:
+## Type The Incoming Request using Field Filters
 
-If you are using express, the types do not need to be imported or installed separately. No action is needed for this step.
+Field Filters are types provided by MFG to help provide options for filtering and paginating. They allow each property of a document to be filterable by requested criteria. 
 
-## Add Field or Array Filters To Your Custom Schema
-
-`FieldFilters` allow each property of a document to be filterable by requested criteria. The Field Filter Types grant options to the client by shaping the expected request which will enter the server. Check the reference below for all provided filters, inputs, types, and scalars that can be used to shape requests.
-
-Since you added the `GraphQL` types and resolvers to your schema, you do not need to re-declare them in the SDL. Simply use the types to define the properties of an input. The examples below demonstrate some methods to type inputs/request body. 
+In the example below, an `Account` will have an email property which is a string in the database. We can see this in the definition of Account. When requesting accounts, the client might want to filter the results based on the email. To allow them to have filtering options, we apply the `StringFieldFilter` type, provided by MFG, to the email property of the `GetAccountsInput`. 
 
 GraphQL Example
 
@@ -71,7 +67,7 @@ export const typeDefs = gql`
 
   input GetAccountsInput {
     _id: StringFieldFilter
-    users: StringArrayFieldFilter
+    users: StringArrayFieldFilter # Find documents that have a specified property in an array.
     email: StringFieldFilter
     role: [IntFieldFilter] # Arrays Accepted
     nested_details: NestedDetailsInput # Nested Objects are Valid
@@ -97,7 +93,7 @@ export const typeDefs = gql`
 
 Express Example
 
-With express you do not need to tell the server about every single detail. You can simply define a type for incoming request.body and use it within your routes.
+With express you do not need to tell the server about every single detail. You can simply define a type for incoming request.body and use it within your routes. Nested filters and arrays are also accepted, just like in the graphql example above.
 
 ```ts
 import {
