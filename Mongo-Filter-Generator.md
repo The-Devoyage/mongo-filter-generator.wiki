@@ -2,7 +2,7 @@
 
 The Mongo Filter Generator library is designed to add standardized filtering and pagination methods throughout GraphQL or Restful APIs with minimal effort.
 
-### Find, Filter, and Paginate With 3 Lines of Code
+### Overview
 
 1. Client sends typed requests to API. These types provide available filtering options for documents in the database.
 2. API Receives typed requests and converts it directly to Mongo Filters. It searches the request for the right request shapes and converts them to an object usable with a Mongo DB.
