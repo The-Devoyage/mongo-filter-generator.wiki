@@ -1,5 +1,3 @@
-# Getting Started
-
 ## Install
 
 1. Login to the github registry with your github account.
