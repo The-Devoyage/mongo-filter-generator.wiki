@@ -1,5 +1,3 @@
-# Mongo Filter Generator
-
 ## Introduction
 
 The Mongo Filter Generator library is designed to add standardized filtering and pagination methods throughout GraphQL or Restful APIs with minimal effort.
