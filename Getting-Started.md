@@ -20,7 +20,7 @@ npm login --registry=https://npm.pkg.github.com
 npm i @the-devoyage/mongo-filter-generator
 ```
 
-## Import the Provided Typings
+## Setup
 
 GraphQL:
 
@@ -38,7 +38,7 @@ const schema = buildFederatedSchema([
 Express:
 With a restful api using typescript you can simply import the filters you need within the types file that you are working on.
 
-## Type The Incoming Request
+## Define
 
 Field Filters are types provided by MFG to help provide options for filtering and paginating. They allow each property of a document to be filterable by requested criteria. 
 
@@ -116,7 +116,7 @@ export interface GetDogsRequestBody {
   config?: FilterConfig; // Allow client to specify filtering and pagination options for the query
 }
 ```
-## Generate Mongo Filters
+## Generate
 
 Now that we have defined the shape of the incoming request, we can use the `GenerateMongo` function to convert it to a Mongo filter.
 
