@@ -116,6 +116,46 @@ export interface GetDogsRequestBody {
   config?: FilterConfig; // Allow client to specify filtering and pagination options for the query
 }
 ```
+## Generate Mongo Filters
 
+Now that we have defined the shape of the incoming request, we can use the `GenerateMongo` function to convert it to a Mongo filter.
 
+You may use the generated filter with the standard `document.find()` method or with the provided `mongooseDocument.findAndPaginate()` method (some setup is required for `findAndPaginate`).
 
+Graphql Example:
+
+```ts
+// Resolvers.ts
+import { GenerateMongo } from "@the-devoyage/mongo-filter-generator";
+import { Account } from "models";
+
+export const Query: QueryResolvers = {
+  getAccounts: async (_, args) => {
+    const { filter } = GenerateMongo<IAccount>({
+      fieldFilters: args.getUsersInput,
+    });
+
+    const accounts = await Account.find<IAccount>(filter);
+
+    return accounts;
+  },
+};
+```
+
+Express JS Example
+
+```ts
+app.get("/", (req, res) => {
+  const request: GetDogsRequestBody = req.body;
+
+  const { filter } = GenerateMongo<IDog>({
+    fieldFilters: request,
+    config: request.config,
+  });
+
+  // Use filters to find the requested documents
+  const dogs = await Dog.find<IDog>(filter);
+
+  res.json(dogs);
+});
+```
