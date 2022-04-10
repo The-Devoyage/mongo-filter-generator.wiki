@@ -20,7 +20,7 @@ npm login --registry=https://npm.pkg.github.com
 npm i @the-devoyage/mongo-filter-generator
 ```
 
-## Import Types and Resolvers - For GraphQL APIs
+## Import the Provided Typings
 
 GraphQL:
 
@@ -35,7 +35,10 @@ const schema = buildFederatedSchema([
 ]);
 ```
 
-## Type The Incoming Request using Field Filters
+Express:
+With a restful api using typescript you can simply import the filters you need within the types file that you are working on.
+
+## Type The Incoming Request
 
 Field Filters are types provided by MFG to help provide options for filtering and paginating. They allow each property of a document to be filterable by requested criteria. 
 
